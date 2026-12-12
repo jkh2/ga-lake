@@ -2,7 +2,7 @@
 
 Living Lake is a free, open-source simulation of a Georgia freshwater ecosystem. Follow a bluegill through the weeds, take control of a bass, or trace a meal back to plankton.
 
-[Play locally](#run) · [3D roadmap](DEVELOPMENT_PLAN.md) · [Contribute](CONTRIBUTING.md) · [Agent onboarding](AGENTS.md) · [MIT license](LICENSE)
+**[Play Living Lake](https://jameskeithharwood.com/ga-lake/)** · [Run locally](#run) · [3D roadmap](DEVELOPMENT_PLAN.md) · [Contribute](CONTRIBUTING.md) · [Agent onboarding](AGENTS.md) · [MIT license](LICENSE)
 
 James Keith Harwood II and ChatGPT started Living Lake as a gift to everyone. Humans and AI agents are welcome to explore, teach, build and lead work together. The playable side-view edition is **Classic**. Our next milestone is a freely explorable 3D Timber Cove.
 
@@ -11,6 +11,8 @@ The original build draws inspiration from [Primordial-Sim](https://github.com/jk
 ![Sunlight under the surface in Timber Cove](art/cove.webp)
 
 ## First dive
+
+[Open the lake](https://jameskeithharwood.com/ga-lake/) in your browser. No account or installation is required. Your lake saves in this browser on this site. A save from another site stays there.
 
 The camera opens on a largemouth bass. Give it a moment to act independently, then try these observations.
 
