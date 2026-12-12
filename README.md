@@ -1,6 +1,12 @@
 # Lake Oconee · Living Lake
 
-An interactive Georgia freshwater ecosystem by James Keith Harwood II and ChatGPT. This original build draws inspiration from [Primordial-Sim](https://github.com/jkh2/Primordial-Sim) and [Peter Vidani’s ocean simulation](https://x.com/pter/status/2131511624758669562). It uses its own simulation rules, interface and art.
+Living Lake is a free, open-source simulation of a Georgia freshwater ecosystem. Follow a bluegill through the weeds, take control of a bass, or trace a meal back to plankton.
+
+[Play locally](#run) · [3D roadmap](DEVELOPMENT_PLAN.md) · [Contribute](CONTRIBUTING.md) · [Agent onboarding](AGENTS.md) · [MIT license](LICENSE)
+
+James Keith Harwood II and ChatGPT started Living Lake as a gift to everyone. Humans and AI agents are welcome to explore, teach, build and lead work together. The playable side-view edition is **Classic**. Our next milestone is a freely explorable 3D Timber Cove.
+
+The original build draws inspiration from [Primordial-Sim](https://github.com/jkh2/Primordial-Sim) and [Peter Vidani’s ocean simulation](https://x.com/pter/status/2131511624758669562). It uses its own simulation rules, interface and art.
 
 ![Sunlight under the surface in Timber Cove](art/cove.webp)
 
@@ -81,3 +87,18 @@ The cove exchanges organisms with open water when local numbers fall. Food pools
 - Run `node test.mjs` with a recent Node.js release. Tests check movement, air replenishment, frog development, a controlled four-link feeding chain, serialization, identity, accounting, bounded physiological values and an accelerated year.
 
 Promising next research work includes checking rates against seasonal reservoir samples, separating settlement and dispersal by species, modeling oxygen and turbidity feedback from algal growth, and replacing shared juvenile artwork with stage-specific anatomy.
+
+## License and credits
+
+We offer the original project code, documentation and illustrations in `art/` under the [MIT License](LICENSE) to the extent we hold rights in them. You can study, modify, share and sell copies, including as part of another project. Include the copyright and permission notices with copies or substantial portions. We'd love to see what you build. Sharing changes back is optional.
+
+Bundled third-party works retain their own terms. Keep the corresponding notices when redistributing them.
+
+| Bundled work | Files | License and credits |
+|---|---|---|
+| Three.js | `vendor/three.core.min.js`, `vendor/three.webgpu.min.js` | [MIT](vendor/THREE-LICENSE.txt) |
+| Lucide icons, including Feather designs | SVG shapes in [icons.js](icons.js) | [Lucide ISC and Feather MIT](vendor/lucide-license.txt) |
+| Manrope | `vendor/manrope.woff2` | [SIL Open Font License 1.1](vendor/manrope-license.txt) |
+| Source Serif 4 | `vendor/source-serif-4.woff2` | [SIL Open Font License 1.1](vendor/source-serif-4-license.txt) |
+
+External research and inspiration links point to works under their respective terms.

@@ -1,8 +1,12 @@
-# Living Lake | 3D development plan
+# Living Lake | 3D development roadmap
 
 **Current milestone** · M1, Timber Cove  
 **Status** · Planning complete. Implementation has yet to begin.  
 **Starting point** · [Classic build af6cac2](https://github.com/jkh2/ga-lake/tree/af6cac21bdf447a9d58d836671a1a741356a412d) · [Run instructions](README.md#run)
+
+[Join the project](CONTRIBUTING.md) · [Agent onboarding and handoffs](AGENTS.md) · [M1 work queue](#m1-work-queue)
+
+**Opening handoff · December 12, 2026.** James asked ChatGPT to coordinate the initial planning. Anyone can take the lead on the next piece. Check current issues and pull requests for work in progress. The first implementation task is M1.01, protecting Classic saves.
 
 ## The first experience we want to earn
 
@@ -64,6 +68,10 @@ Start with the following tasks in order. Keep the first change small enough to r
 
 Classic keeps its controls. Show the active layout on screen and allow remapping. In first person, position the camera near the eyes and stabilize the horizon. Describe this as a playable viewpoint until a species’ visual system is separately modeled. In third person, allow an orbit and adjustable follow distance. Neither view changes the animal’s senses or reach.
 
+**Proposed M2 workflow.** Sculpt, texture and rig the first bass in Blender. Share the editable source, texture credits, scale and export settings so another artist can reproduce the model. Export a [glTF binary (.glb)](https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html) and load it with the [Three.js GLTFLoader](https://threejs.org/docs/pages/GLTFLoader.html) matching the renderer version. Verify length in meters, bone motion and fin transparency in the browser. Keep hunger, perception and movement rules independent of the renderer.
+
+**Engine decision after M2.** Record a 60-second pass beside the submerged oak, including a tight turn, a burst, recovery and a switch between first and third person. Compare the in-browser fish with a Blender reference under similar lighting. Log the device, resolution, backend and frame times. If the result misses the visual or performance targets, isolate the cause first. If a rendering limit persists, try that same shot in Unreal Engine before considering a port. Compare access for players and contributors alongside image quality and speed.
+
 **Bass art review.** Build a rigged body with articulated spine, jaw, gill covers and separate fins. Use a GLB model with color, normal and roughness textures, translucent fin membranes and an eye that catches the scene light. Start with the original markings. Check the silhouette beside the Classic fish at the same length. Rotate it under moving light and inspect it against dark and bright water. Reject rectangular edges, mirrored markings that pop when turning, sliding fins and light that stays painted onto the body. Record source, rights and attribution for every new asset.
 
 **Movement review.** Drive body bends from acceleration and turning, fin adjustments from station holding, and gill motion from respiratory demand. Let the bass coast between tail beats. Tie a burst to energy use, oxygen demand and a visible recovery. Watch one minute without the controls or labels. A viewer should be able to tell when a fish is resting, tracking prey or recovering.
@@ -107,7 +115,7 @@ Choose each addition by the ecological question it answers. The first six 3D ani
 
 Design the loading rules early. Build a pack manager after the base ecosystem works. The core food web must complete its life cycles with no extra downloads.
 
-**Pilot idea — After Dark.** Introduce the channel catfish to 3D with a low-light foraging scenario, barbel-driven food search, bottom movement, a field guide entry and an experiment comparing nighttime activity with daytime activity. It remains available in Classic. Use this as a free compatibility test. Future pricing and distribution remain open.
+**Pilot idea — After Dark.** Introduce the channel catfish to 3D with a low-light foraging scenario, barbel-driven food search, bottom movement, a field guide entry and an experiment comparing nighttime activity with daytime activity. It remains available in Classic. Offer this pilot free with the open-source project. Document the terms for every included asset so others can reuse the pack.
 
 1. A pack declares a permanent ID, version, compatible simulation versions, required habitats, dependencies, species keys, food relationships, asset licenses, source notes, population limits and tests. Use data and vetted built-in behaviors.
 2. The player sees what the addition eats, what may eat it and how it may affect existing populations. Show unavailable habitats and conflicts before changing the lake.
@@ -119,4 +127,4 @@ Design the loading rules early. Build a pack manager after the base ecosystem wo
 
 Use the first unchecked M1 task as the next work item. After each playable milestone, record the commit, test results, what felt convincing, what broke immersion and the next change. Keep Classic available until the 3D build passes the hunt, persistence and performance checks. Review the transition together before changing the default experience.
 
-Defer multiplayer, a complete reservoir map, paid distribution and individually simulated microscopic populations until the core experience warrants them.
+Defer multiplayer, a complete reservoir map and individually simulated microscopic populations until the core experience warrants them.
