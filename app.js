@@ -20,7 +20,7 @@ import {
   isEgg,
   reach,
 } from "./lake.js";
-import { render, minimap, hit, graphics } from "./render.js";
+import { render, minimap, hit, graphics, spriteURL } from "./render.js";
 import { icon } from "./icons.js";
 const $ = (id) => document.getElementById(id),
   set = (id, t) => {
@@ -70,7 +70,7 @@ const time = (t) => {
     (m < 720 ? " AM" : " PM")
   );
 };
-const picture = (i) => '<img alt="" src="art/' + i + '.webp">';
+const picture = (i) => '<img alt="" src="' + spriteURL(i) + '">';
 const btn = (txt, act, cls = "secondary") =>
   '<button class="' + cls + '" data-action="' + act + '">' + txt + "</button>";
 const row = (txt, val) =>

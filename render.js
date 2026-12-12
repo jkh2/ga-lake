@@ -2,11 +2,47 @@ import { clamp, zone, depth, isEgg, tad, water } from "./lake.js";
 import { S } from "./species.js";
 const $ = (id) => document.getElementById(id),
   pi = Math.PI;
-const images = S.map((s) => {
-  let im = new Image();
-  im.src = "art/" + s.i + ".webp";
-  return im;
-});
+// Wildlife plate 8–15 contains a translucent matte. Remove it at texture
+// load, before filtering or distance fades. Plankton have a different,
+// naturally translucent silhouette and must keep their own alpha.
+function clearMatte(rgba) {
+  for (let j = 3; j < rgba.length; j += 4) {
+    const a = rgba[j];
+    if (a >= 100) continue;
+    const t = Math.max(0, (a - 48) / 52);
+    rgba[j] = Math.round(a * t * t * (3 - 2 * t));
+  }
+}
+
+async function loadSprite({ i }) {
+  const im = new Image();
+  im.src = "art/" + i + ".webp";
+  if (i < 8 || i > 15) return im;
+  try {
+    await im.decode();
+    const mask = document.createElement("canvas");
+    mask.width = im.naturalWidth;
+    mask.height = im.naturalHeight;
+    const g = mask.getContext("2d");
+    g.drawImage(im, 0, 0);
+    const pixels = g.getImageData(0, 0, mask.width, mask.height);
+    clearMatte(pixels.data);
+    g.putImageData(pixels, 0, 0);
+    const blob = await new Promise((done) => mask.toBlob(done, "image/png"));
+    if (!blob) return im;
+    // Each URL lives for this document. WebGPU, Canvas and the field guide
+    // reuse the same prefiltered texture throughout the session.
+    const cutout = new Image();
+    cutout.src = URL.createObjectURL(blob);
+    await cutout.decode();
+    return cutout;
+  } catch (error) {
+    console.warn("Could not prepare the wildlife texture", i, error);
+    return im;
+  }
+}
+const images = await Promise.all(S.map(loadSprite));
+export const spriteURL = (i) => images[i].src;
 const fx = $("effects"),
   ctx = fx.getContext("2d"),
   map = $("map").getContext("2d");
