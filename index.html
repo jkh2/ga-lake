@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Lake Oconee • Living Lake</title>
+    <meta name="theme-color" content="#062529" />
+    <meta
+      name="description"
+      content="Explore a simulated Georgia lake, from individual algae to largemouth bass."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preload" href="art/cove.webp" as="image" />
+  </head>
+  <body>
+    <main id="lake">
+      <div id="habitat">
+        <div id="cove"></div>
+        <div id="shallows"></div>
+        <div id="channel"></div>
+      </div>
+      <div id="night"></div>
+      <canvas id="world"></canvas><canvas id="fallback"></canvas
+      ><canvas id="effects"></canvas>
+      <div id="shade"></div>
+      <div id="hud">
+        <header>
+          <div class="brand">
+            <svg
+              viewBox="0 0 56 56"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.1"
+              stroke-linecap="round"
+            >
+              <path
+                d="M12 28a16 16 0 0 1 32 0M28 3v4M10 10l3 3m30 0 3-3M3 23l4 1m42 0 4-1"
+              />
+              <path
+                d="M3 31q6-4 12 0t12 0 12 0 13 0M7 39q5-4 11 0t11 0 11 0 8 0M15 46q6 4 12 0t13 0"
+              />
+            </svg>
+            <div>
+              <h1>Lake Oconee</h1>
+              <div class="caps">Georgia, USA</div>
+            </div>
+          </div>
+          <div class="glass time">
+            <span id="sun"></span>
+            <div><strong id="clock"></strong><span id="date"></span></div>
+            <div class="divider"></div>
+            <button
+              id="pause"
+              title="Pause or play (Space)"
+              aria-label="Pause or play"
+              data-icon="pause"
+            ></button
+            ><button id="rate" title="Time speed">1×</button>
+            <div id="rates" class="glass" hidden></div>
+          </div>
+          <nav>
+            <button class="glass" id="guide" title="Field guide (G)">
+              <i data-icon="book-open"></i><span>Field guide</span></button
+            ><button
+              id="sound"
+              class="glass round"
+              title="Enable lake sounds"
+              aria-label="Lake sounds"
+              data-icon="volume-x"
+            ></button
+            ><button
+              id="settings"
+              class="glass round"
+              title="Settings and controls"
+              aria-label="Settings"
+              data-icon="settings-2"
+            ></button>
+          </nav>
+        </header>
+        <div id="water">
+          <span><i data-icon="waves"></i><b id="depth"></b></span
+          ><span><i data-icon="thermometer"></i><b id="temp"></b></span
+          ><span><i data-icon="droplets"></i><b id="oxygen"></b></span>
+        </div>
+        <div id="tools">
+          <button
+            class="glass round"
+            id="lens"
+            data-icon="microscope"
+            title="Plankton lens (M)"
+            aria-label="Toggle plankton lens"
+          ></button
+          ><button
+            class="glass round"
+            id="web"
+            data-icon="waypoints"
+            title="Food web (F)"
+            aria-label="Food web"
+          ></button
+          ><button
+            class="glass round"
+            id="labels"
+            data-icon="scan-eye"
+            title="Species labels (L)"
+            aria-label="Species labels"
+          ></button>
+        </div>
+        <div class="glass" id="vitals">
+          <div id="identity">
+            <div>
+              <h2 id="name"></h2>
+              <em id="latin"></em>
+            </div>
+            <button
+              id="switch"
+              class="round"
+              title="Switch species (Tab)"
+              aria-label="Next species"
+              data-icon="chevrons-right"
+            ></button>
+          </div>
+          <div id="detail"></div>
+          <div class="bar" style="--color: #8bdfb5">
+            <i data-icon="heart"></i>Health<meter
+              id="hp"
+              min="0"
+              max="100"
+            ></meter
+            ><span id="hpVal"></span>
+          </div>
+          <div class="bar" style="--color: #f3cc79">
+            <i data-icon="zap"></i>Energy<meter
+              id="energy"
+              min="0"
+              max="100"
+            ></meter
+            ><span id="energyVal"></span>
+          </div>
+          <div class="bar" style="--color: #87d7ed">
+            <i data-icon="wind"></i>Oxygen<meter
+              id="oxy"
+              min="0"
+              max="100"
+            ></meter
+            ><span id="oxyVal"></span>
+          </div>
+          <button id="inspect">
+            <i data-icon="activity"></i>Inspect organism <kbd>I</kbd>
+          </button>
+        </div>
+        <div id="mini">
+          <button
+            id="mapButton"
+            title="Explore habitats"
+            aria-label="Habitat map"
+          >
+            <canvas id="map" width="300" height="300"></canvas><span>N</span>
+          </button>
+          <div id="zone"></div>
+        </div>
+        <div id="dock" class="glass">
+          <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span
+          ><span><kbd>Shift</kbd> Burst</span
+          ><button id="eat"><kbd>E</kbd> Feed</button
+          ><button id="auto">
+            <kbd>Q</kbd> <span id="autotext">Observe</span>
+          </button>
+        </div>
+        <div id="toast" role="status" hidden></div>
+        <div id="marker" hidden></div>
+        <button class="glass" id="mode">
+          <i data-icon="eye"></i><span></span>
+        </button>
+      </div>
+      <div id="end" hidden class="glass"></div>
+      <dialog id="panel" class="glass">
+        <div id="panelhead">
+          <h2 id="ptitle"></h2>
+          <button
+            class="round"
+            id="close"
+            data-icon="x"
+            aria-label="Close"
+          ></button>
+        </div>
+        <div id="content"></div>
+      </dialog>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
