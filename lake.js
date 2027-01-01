@@ -766,11 +766,12 @@ export function step(l, seconds, speed = 1, input = {}) {
       a.energy += v;
       a.store -= v;
     }
+    const coldStress = i === 6 && env.temp < 10;
     let damage =
       (a.waste > 85 ? 15 : 0) +
       (a.oxy < 15 ? 88 : 0) +
       (a.energy < 1 ? 24 : 0) +
-      (i === 6 && env.temp < 10 ? 8 : 0);
+      (coldStress ? 8 : 0);
     a.hp = clamp(
       a.hp + dt * (damage ? -damage : a.energy > 40 ? 4 : 0),
       0,
@@ -784,7 +785,9 @@ export function step(l, seconds, speed = 1, input = {}) {
           ? "Oxygen depletion"
           : a.energy < 1
             ? "Starvation"
-            : "Cold stress",
+            : coldStress
+              ? "Cold stress"
+              : "Metabolic waste",
       );
       continue;
     }

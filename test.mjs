@@ -113,6 +113,26 @@ assert.ok(
 );
 assert.equal(observed.size, 22);
 assert.ok(annual.best.length >= 3);
+// A warm-water death from waste must not appear as cold stress in the history.
+for (const [t, waste, cause] of [
+  [202.5, 99, "Metabolic waste"],
+  [22, 4, "Cold stress"],
+]) {
+  const lake = create();
+  const shad = lake.all.find((a) => a.i === 6);
+  Object.assign(shad, {
+    age: S[6].mature,
+    hp: 0.001,
+    waste,
+    oxy: 100,
+    energy: 80,
+  });
+  lake.t = lake.lastCensus = t;
+  lake.all = [shad];
+  lake.focus = shad.id;
+  step(lake, 1 / 30, 1, { manual: true });
+  assert.equal(lake.grave.dead, cause);
+}
 console.log("Passed. One year at 360×", {
   living: annual.all.length,
   births: annual.births,
